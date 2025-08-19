@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Control Panel</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/logo_icon.ico">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-sliders-h"></i> Master Control Panel</h1>
+            <div class="header-controls">
+                <button class="btn btn-primary" onclick="saveAllSettings()">
+                    <i class="fas fa-save"></i> Save All
+                </button>
+                <button class="btn btn-secondary" onclick="resetToDefaults()">
+                    <i class="fas fa-undo"></i> Reset Defaults
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <nav class="sidebar">
+                <div class="sidebar-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard Settings</span>
+                </div>
+                <div class="sidebar-item" data-section="admin">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin Panel</span>
+                </div>
+                <div class="sidebar-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users Management</span>
+                </div>
+                <div class="sidebar-item" data-section="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks System</span>
+                </div>
+                <div class="sidebar-item" data-section="appearance">
+                    <i class="fas fa-paint-brush"></i>
+                    <span>Appearance</span>
+                </div>
+                <div class="sidebar-item" data-section="security">
+                    <i class="fas fa-lock"></i>
+                    <span>Security</span>
+                </div>
+                <div class="sidebar-item" data-section="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+                <div class="sidebar-item" data-section="advanced">
+                    <i class="fas fa-cogs"></i>
+                    <span>Advanced</span>
+                </div>
+            </nav>
+
+            <main class="content-area">
+                <!-- Dashboard Settings Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h2>Dashboard Control Center</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Dashboard Layout</label>
+                        <select class="form-control" id="dashboardLayout">
+                            <option value="grid">Grid View</option>
+                            <option value="list">List View</option>
+                            <option value="compact">Compact View</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Default Landing Page</label>
+                        <select class="form-control" id="defaultPage">
+                            <option value="dashboard">Dashboard Overview</option>
+                            <option value="tasks">Tasks</option>
+                            <option value="users">Users</option>
+                            <option value="admin">Admin Panel</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enable Analytics Widget</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="analyticsWidget" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enable Quick Actions</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="quickActions" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Recent Activity Items</label>
+                        <input type="number" class="form-control" id="activityItems" value="10" min="5" max="20">
+                    </div>
+                </section>
+
+                <!-- Admin Panel Settings Section -->
+                <section id="admin" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-user-shield"></i>
+                        <h2>Admin Panel Control</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Admin Creation Permission</label>
+                        <select class="form-control" id="adminCreation">
+                            <option value="superadmin">Super Admin Only</option>
+                            <option value="admins">All Admins</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Minimum Password Strength</label>
+                        <select class="form-control" id="adminPassStrength">
+                            <option value="medium">Medium (8 chars, letters & numbers)</option>
+                            <option value="strong">Strong (10 chars, mixed case & symbols)</option>
+                            <option value="very-strong">Very Strong (12 chars, complex)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enable Two-Factor Authentication</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="admin2FA" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Admin Activity Logging</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="adminLogging" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Failed Login Attempts Before Lock</label>
+                        <input type="number" class="form-control" id="adminLoginAttempts" value="5" min="3" max="10">
+                    </div>
+                </section>
+
+                <!-- Users Management Settings Section -->
+                <section id="users" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-users"></i>
+                        <h2>Users Management Control</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">User Registration</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="userRegistration" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Default User Role</label>
+                        <select class="form-control" id="defaultUserRole">
+                            <option value="user">Standard User</option>
+                            <option value="viewer">Viewer Only</option>
+                            <option value="limited">Limited Access</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Required Documents</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="doc1" checked>
+                                <label for="doc1">ID Proof</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="doc2" checked>
+                                <label for="doc2">Address Proof</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="doc3">
+                                <label for="doc3">Contract Agreement</label>
+                            </div>
+                            <!-- Add more documents as needed -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">User Data Export</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="userDataExport" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Automatic Data Backup</label>
+                        <select class="form-control" id="userBackupFrequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Tasks System Settings Section -->
+                <section id="tasks" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-tasks"></i>
+                        <h2>Tasks System Control</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Default Task Priority</label>
+                        <select class="form-control" id="defaultTaskPriority">
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enable Task Categories</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="taskCategories" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Task Completion Notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="taskNotifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Auto-Archive Completed Tasks After</label>
+                        <select class="form-control" id="taskArchiveTime">
+                            <option value="7">7 Days</option>
+                            <option value="14">14 Days</option>
+                            <option value="30">30 Days</option>
+                            <option value="never">Never</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Maximum Tasks Per User</label>
+                        <input type="number" class="form-control" id="maxTasksPerUser" value="50" min="10" max="200">
+                    </div>
+                </section>
+
+                <!-- Appearance Settings Section -->
+                <section id="appearance" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-paint-brush"></i>
+                        <h2>Appearance Customization</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Theme Selection</label>
+                        <select class="form-control" id="themeSelection">
+                            <option value="light">Light Theme</option>
+                            <option value="dark">Dark Theme</option>
+                            <option value="blue">Blue Theme</option>
+                            <option value="green">Green Theme</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Primary Color</label>
+                        <input type="color" class="form-control" id="primaryColor" value="#3b82f6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Secondary Color</label>
+                        <input type="color" class="form-control" id="secondaryColor" value="#1e40af">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Font Family</label>
+                        <select class="form-control" id="fontFamily">
+                            <option value="Poppins">Poppins</option>
+                            <option value="Segoe UI">Segoe UI</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Roboto">Roboto</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Font Size</label>
+                        <input type="range" class="form-control" id="fontSize" min="12" max="18" value="14">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Settings Section -->
+                <section id="security" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-lock"></i>
+                        <h2>Security Settings</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password Policy</label>
+                        <select class="form-control" id="passwordPolicy">
+                            <option value="medium">Medium (8+ chars)</option>
+                            <option value="strong">Strong (10+ chars, mixed)</option>
+                            <option value="strict">Strict (12+ chars, complex)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Session Timeout</label>
+                        <select class="form-control" id="sessionTimeout">
+                            <option value="15">15 Minutes</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="60">1 Hour</option>
+                            <option value="120">2 Hours</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enable Two-Factor Authentication</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enable2FA" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Failed Login Attempts</label>
+                        <input type="number" class="form-control" id="failedAttempts" value="5" min="3" max="10">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">IP Whitelisting</label>
+                        <textarea class="form-control" id="ipWhitelist" rows="3" placeholder="Enter allowed IP addresses (one per line)"></textarea>
+                    </div>
+                </section>
+
+                <!-- Notifications Settings Section -->
+                <section id="notifications" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-bell"></i>
+                        <h2>Notifications Control</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="emailNotifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Push Notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="pushNotifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Notification Sound</label>
+                        <select class="form-control" id="notificationSound">
+                            <option value="default">Default</option>
+                            <option value="chime">Chime</option>
+                            <option value="bell">Bell</option>
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Notification Frequency</label>
+                        <select class="form-control" id="notificationFrequency">
+                            <option value="instant">Instant</option>
+                            <option value="hourly">Hourly Digest</option>
+                            <option value="daily">Daily Digest</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Critical Alerts</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="criticalAlerts" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Advanced Settings Section -->
+                <section id="advanced" class="content-section">
+                    <div class="section-header">
+                        <i class="fas fa-cogs"></i>
+                        <h2>Advanced Settings</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">System Logging Level</label>
+                        <select class="form-control" id="loggingLevel">
+                            <option value="error">Errors Only</option>
+                            <option value="warning">Warnings</option>
+                            <option value="info" selected>Information</option>
+                            <option value="debug">Debug</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Data Caching</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dataCaching" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Cache Duration</label>
+                        <input type="number" class="form-control" id="cacheDuration" value="60" min="5" max="1440">
+                        <small>Minutes (1-1440)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Maintenance Mode</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="maintenanceMode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">System Backup</label>
+                        <button class="btn btn-primary" onclick="createBackup()">
+                            <i class="fas fa-download"></i> Create Backup Now
+                        </button>
+                        <button class="btn btn-secondary" onclick="restoreBackup()">
+                            <i class="fas fa-upload"></i> Restore Backup
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="js/global-settings.js" defer></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

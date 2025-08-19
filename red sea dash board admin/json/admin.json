@@ -1,0 +1,18 @@
+[
+    {
+        "i" :1,
+        " first name": "ahmad",
+        " last name": "farouq",
+        "email": "ahmadfarouq321@gmail.com",
+        "phone": "0796908910",
+        "password": "159789*ahmad***9090"
+    },
+    {
+        "id": 2,
+        " first name": "Bilal ",
+        " last name": "Katkat",
+        "email": "bilalkatkat321@gmail.com",
+        "phone": "0796908910",
+        "password": "159789*bilal***9090"
+    }
+]
